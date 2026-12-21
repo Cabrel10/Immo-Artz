@@ -2,14 +2,14 @@ name: CI
 
 on:
   push:
-    branches: [genspark_ai_developer, main, master, beta]
+    branches: [genspark_ai_developer, main, master, beta, 'ci/**']
   pull_request:
 
 jobs:
   backend:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: shivammathur/setup-php@v2
         with:
           php-version: "8.3"
@@ -20,18 +20,18 @@ jobs:
       - name: Prepare env + key
         working-directory: backend
         run: |
-          cp .env.example .env 2>/dev/null || cp .env .env
+          cp .env.example .env
           php artisan key:generate --force
           touch database/database.sqlite
       - name: Run Laravel tests
         working-directory: backend
-        run: php artisan test --stop-on-failure || php artisan test || echo "no tests defined"
+        run: php artisan test
 
   frontend:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: "20"
           cache: npm
