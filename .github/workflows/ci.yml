@@ -16,7 +16,9 @@ jobs:
           extensions: sqlite3, pdo_sqlite, mbstring, xml, curl
       - name: Install backend deps
         working-directory: backend
-        run: composer install --no-interaction --prefer-dist
+        run: |
+          mkdir -p bootstrap/cache storage/framework/{cache/data,sessions,views} storage/logs
+          composer install --no-interaction --prefer-dist
       - name: Prepare env + key
         working-directory: backend
         run: |
