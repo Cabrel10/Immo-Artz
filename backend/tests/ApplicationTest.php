@@ -16,11 +16,11 @@ final class ApplicationTest extends TestCase
 
     public function test_guest_cannot_read_favorites(): void
     {
-        $this->getJson('/api/favorites')->assertUnauthorized();
+        $this->getJson('/api/v1/favorites')->assertUnauthorized();
     }
 
     public function test_login_requires_credentials(): void
     {
-        $this->postJson('/api/login', [])->assertUnprocessable();
+        $this->postJson('/api/v1/login', [])->assertUnprocessable();
     }
 }
